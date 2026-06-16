@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Attendance Calculator</title>
+    <meta name="description" content="Calculate attendance percentage, classes needed to reach target, and safe bunks instantly. Free tool for college students.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Animated background orbs -->
+    <div class="bg-orbs" aria-hidden="true">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <main class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-top">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                            <path d="M6 12v5c0 2 4 3 6 3s6-1 6-3v-5"/>
+                        </svg>
+                    </div>
+                    <h1>Attendance Calculator</h1>
+                </div>
+                <!-- Dark Mode Toggle -->
+                <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">
+                    <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                    </svg>
+                    <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                    </svg>
+                </button>
+            </div>
+            <p class="subtitle">Know exactly where you stand — and what it takes to get where you need to be.</p>
+        </header>
+
+        <!-- Input Card -->
+        <section class="card input-card" id="input-section">
+            <h2 class="card-title">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+                </svg>
+                Enter Your Attendance
+            </h2>
+
+            <form id="attendance-form" novalidate>
+                <div class="input-grid">
+                    <div class="input-group" id="group-attended">
+                        <label for="attended">Classes Attended</label>
+                        <div class="input-wrapper">
+                            <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="20 6 9 17 4 12"/>
+                            </svg>
+                            <input type="number" id="attended" min="0" placeholder="e.g. 68" required autocomplete="off">
+                        </div>
+                        <span class="input-hint" id="hint-attended">Total classes you've attended</span>
+                    </div>
+
+                    <div class="input-group" id="group-total">
+                        <label for="total">Total Classes Held</label>
+                        <div class="input-wrapper">
+                            <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+                            </svg>
+                            <input type="number" id="total" min="1" placeholder="e.g. 100" required autocomplete="off">
+                        </div>
+                        <span class="input-hint" id="hint-total">Total classes conducted so far</span>
+                    </div>
+
+                    <div class="input-group" id="group-target">
+                        <label for="target">Target Attendance %</label>
+                        <div class="input-wrapper">
+                            <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>
+                            </svg>
+                            <input type="number" id="target" min="1" max="100" value="75" placeholder="e.g. 75" required autocomplete="off">
+                            <span class="input-suffix">%</span>
+                        </div>
+                        <span class="input-hint" id="hint-target">Usually 75% for most colleges</span>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-primary" id="calculate-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="10" y2="10"/><line x1="14" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="10" y2="14"/><line x1="14" y1="14" x2="16" y2="14"/><line x1="8" y1="18" x2="10" y2="18"/><line x1="14" y1="18" x2="16" y2="18"/>
+                    </svg>
+                    Calculate
+                    <div class="btn-shine"></div>
+                </button>
+            </form>
+        </section>
+
+        <!-- Results Section (hidden by default) -->
+        <section class="results-wrapper" id="results-section" hidden>
+
+            <!-- Status Banner -->
+            <div class="card status-card" id="status-card">
+                <div class="status-content">
+                    <div class="status-icon-wrap" id="status-icon"></div>
+                    <div class="status-text">
+                        <div class="status-header">
+                            <h3 class="status-label" id="status-label"></h3>
+                            <span class="status-badge" id="status-badge"></span>
+                        </div>
+                        <p class="status-message" id="status-message"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="card progress-card">
+                <h2 class="card-title">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/>
+                    </svg>
+                    Your Attendance
+                </h2>
+
+                <div class="progress-container">
+                    <div class="progress-labels">
+                        <span class="progress-current" id="progress-current">0%</span>
+                        <span class="progress-target" id="progress-target">Target: 75%</span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+                        <div class="progress-marker" id="progress-marker" style="left: 75%">
+                            <span class="marker-label" id="marker-label">75%</span>
+                        </div>
+                    </div>
+                    <div class="progress-legend">
+                        <div class="legend-item">
+                            <span class="legend-dot dot-critical"></span>
+                            <span>&lt; 60%</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-dot dot-warning"></span>
+                            <span>60–75%</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-dot dot-safe"></span>
+                            <span>&gt; 75%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="card stat-card stat-current" id="stat-current">
+                    <div class="stat-icon-wrap">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                        </svg>
+                    </div>
+                    <div class="stat-value" id="current-value">0%</div>
+                    <div class="stat-label">Current Attendance</div>
+                    <div class="stat-desc" id="current-desc">your attendance percentage</div>
+                </div>
+
+                <div class="card stat-card stat-need" id="stat-needed">
+                    <div class="stat-icon-wrap">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/>
+                        </svg>
+                    </div>
+                    <div class="stat-value" id="needed-value">0</div>
+                    <div class="stat-label">Need to Attend</div>
+                    <div class="stat-desc" id="needed-desc">classes to reach target</div>
+                </div>
+
+                <div class="card stat-card stat-bunk" id="stat-bunkable">
+                    <div class="stat-icon-wrap">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/>
+                        </svg>
+                    </div>
+                    <div class="stat-value" id="bunkable-value">0</div>
+                    <div class="stat-label">Safe Bunks</div>
+                    <div class="stat-desc" id="bunkable-desc">classes you can skip</div>
+                </div>
+            </div>
+
+            <!-- Projection Table -->
+            <div class="card projection-card" id="projection-card">
+                <h2 class="card-title">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+                    </svg>
+                    Attendance Projection
+                </h2>
+                <p class="projection-subtitle">If you attend the next N consecutive classes:</p>
+                <div class="table-wrapper">
+                    <table class="projection-table" id="projection-table">
+                        <thead>
+                            <tr>
+                                <th>Attend Next</th>
+                                <th>New Ratio</th>
+                                <th>New %</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="projection-body"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <button class="btn-secondary" id="copy-btn" type="button">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                    </svg>
+                    <span id="copy-text">Copy Results</span>
+                </button>
+                <button class="btn-secondary" id="reset-btn" type="button">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>
+                    </svg>
+                    Clear All
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>Built with ☕ for students who count every class</p>
+        <div class="creator-info">
+            <p>Created by Parth Mishra | <a href="mailto:parth55mishr@gmail.com">parth55mishr@gmail.com</a></p>
+        </div>
+        <div class="digital-heroes-link">
+            <a href="https://digitalheroesco.com" target="_blank" rel="noopener noreferrer" class="btn-digital-heroes">Built for Digital Heroes</a>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
